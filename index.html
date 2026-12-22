@@ -25,15 +25,11 @@
       --mint-dark: #488569;
       --mint-tint: #F2FAF6;
       --mint-border: #D5ECDF;
-      --butter-tint: #FFFBEB;
-      --butter-border: #F3E5B5;
       --butter-dark: #9B7A2C;
       --lav: #9C8CC4;
       --lav-dark: #6D5D99;
       --lav-tint: #F6F3FC;
       --lav-border: #E4DCF5;
-      --sky-tint: #F1F7FC;
-      --sky-dark: #4E7CA3;
       --text: #4A343B;
       --text-sub: #7D616A;
       --text-muted: #AE939B;
@@ -41,702 +37,219 @@
       --shadow: 0 4px 16px rgba(214, 130, 155, 0.09);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
-
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
     body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
+      margin: 0; background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-      padding-bottom: calc(84px + var(--safe-bottom));
+      line-height: 1.55; padding-bottom: calc(84px + var(--safe-bottom));
     }
-
-    /* Header */
     .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(255, 246, 248, 0.9);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255, 246, 248, 0.92); backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(245, 220, 227, 0.75);
-      padding: 14px 18px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      padding: 14px 18px 12px; display: flex; align-items: center; justify-content: space-between;
     }
-
-    .brand-title {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .brand-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #F2A89B, #E28CA3);
-      display: inline-block;
-    }
-
-    .brand-date {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 1px;
-    }
-
+    .brand-title { font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: linear-gradient(135deg, #F2A89B, #E28CA3); }
+    .brand-date { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
     .sync-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-sub);
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); font-size: 12px; font-weight: 600;
+      color: var(--text-sub); cursor: pointer;
     }
-
-    .sync-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--text-muted);
-    }
+    .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); }
     .sync-dot.ok { background: var(--mint); }
     .sync-dot.busy { background: var(--peach); animation: pulse 1s infinite; }
-
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-
-    main {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 14px 16px 26px;
-    }
-
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+    main { max-width: 640px; margin: 0 auto; padding: 14px 16px 26px; }
     .view { display: none; }
     .view.active { display: block; animation: fadeIn 0.2s ease; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Target switcher */
-    .pill-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .pill-row { display: flex; gap: 8px; margin-bottom: 14px; }
     .pill {
-      flex: 1;
-      padding: 8px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-sub);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s;
-      text-align: center;
+      flex: 1; padding: 8px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text-sub); font-size: 13px; font-weight: 600; cursor: pointer;
     }
     .pill.active {
-      background: linear-gradient(135deg, #E796AC, #DF819B);
-      border-color: transparent;
-      color: #FFFFFF;
-      box-shadow: 0 3px 10px rgba(226, 140, 163, 0.32);
+      background: linear-gradient(135deg, #E796AC, #DF819B); border-color: transparent;
+      color: #fff; box-shadow: 0 3px 10px rgba(226, 140, 163, 0.32);
     }
-
-    /* Shared Card Headers & Buttons */
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .card-title {
-      font-size: 15px;
-      font-weight: 800;
-      margin: 0;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .card-title { font-size: 15px; font-weight: 800; margin: 0; }
     .card-sub { font-size: 12px; color: var(--text-muted); }
-
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.1s, opacity 0.15s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: 12px; border: 1px solid transparent;
+      font-size: 14px; font-weight: 700; cursor: pointer;
     }
-    .btn:active { transform: scale(0.97); }
     .btn-pink { background: linear-gradient(135deg, #E796AC, #DC7E98); color: #fff; }
     .btn-mint { background: linear-gradient(135deg, #77B79A, #5FA083); color: #fff; }
     .btn-lav { background: linear-gradient(135deg, #A394CA, #8C7BB8); color: #fff; }
-    .btn-soft { background: #FFFFFF; border-color: var(--border); color: var(--text); }
+    .btn-soft { background: #fff; border-color: var(--border); color: var(--text); }
     .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 999px; }
     .btn-full { width: 100%; }
-
-    /* ===== SECTION 1: 本週主線 Hero 粉嫩漸層卡 ===== */
     .hero-progress-card {
       background: linear-gradient(145deg, #FFE8EF 0%, #FFF4EE 55%, #FFFFFF 100%);
-      border: 1px solid #F7D3DE;
-      border-radius: var(--radius);
-      padding: 18px 16px 16px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
+      border: 1px solid #F7D3DE; border-radius: var(--radius); padding: 18px 16px 16px;
+      margin-bottom: 16px; box-shadow: var(--shadow);
     }
-
-    .progress-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
+    .progress-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
     .prog-tile {
-      background: rgba(255, 255, 255, 0.88);
-      border-radius: 14px;
-      padding: 11px 8px;
-      text-align: center;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 2px 8px rgba(214, 130, 155, 0.08);
-      cursor: pointer;
+      background: rgba(255,255,255,0.88); border-radius: 14px; padding: 11px 8px; text-align: center;
+      border: 1px solid rgba(255,255,255,0.9); box-shadow: 0 2px 8px rgba(214,130,155,0.08); cursor: pointer;
     }
     .prog-tile.t-abc { border-bottom: 3px solid #E28CA3; }
     .prog-tile.t-zhu { border-bottom: 3px solid #EBC26B; }
     .prog-tile.t-math { border-bottom: 3px solid #9C8CC4; }
-
     .prog-label { font-size: 11px; color: var(--text-sub); margin-bottom: 2px; }
     .prog-val { font-size: 20px; font-weight: 800; }
     .t-abc .prog-val { color: var(--pink-dark); }
     .t-zhu .prog-val { color: var(--butter-dark); }
     .t-math .prog-val { color: var(--lav-dark); }
-
     .jy-shelf {
-      background: rgba(255, 255, 255, 0.82);
-      border-radius: 14px;
-      padding: 12px 13px;
-      border: 1px solid rgba(245, 220, 227, 0.8);
+      background: rgba(255,255,255,0.82); border-radius: 14px; padding: 12px 13px;
+      border: 1px solid rgba(245,220,227,0.8);
     }
-
-    .jy-shelf-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--pink-dark);
-      margin-bottom: 8px;
-    }
-
-    .jy-item {
-      display: flex;
-      gap: 8px;
-      font-size: 13px;
-      margin-bottom: 6px;
-      align-items: flex-start;
-    }
+    .jy-shelf-title { font-size: 12px; font-weight: 700; color: var(--pink-dark); margin-bottom: 8px; }
+    .jy-item { display: flex; gap: 8px; font-size: 13px; margin-bottom: 6px; align-items: flex-start; }
     .jy-item:last-child { margin-bottom: 0; }
-
     .jy-tag {
-      flex-shrink: 0;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--pink-dark);
-      background: var(--pink-tint);
-      padding: 2px 7px;
-      border-radius: 6px;
-      margin-top: 1px;
+      flex-shrink: 0; font-size: 11px; font-weight: 700; color: var(--pink-dark);
+      background: var(--pink-tint); padding: 2px 7px; border-radius: 6px; margin-top: 1px;
     }
-
-    /* ===== SECTION 2: 奶油薄荷圓環計時器 ===== */
     .timer-card {
-      background: var(--mint-tint);
-      border: 1px solid var(--mint-border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 14px rgba(111, 175, 146, 0.08);
+      background: var(--mint-tint); border: 1px solid var(--mint-border); border-radius: var(--radius);
+      padding: 16px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(111,175,146,0.08);
     }
-
-    .timer-ring-wrap {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      margin: 6px 0 12px;
-    }
-
-    .ring-box {
-      position: relative;
-      width: 112px;
-      height: 112px;
-      flex-shrink: 0;
-    }
-
-    .ring-svg {
-      width: 112px;
-      height: 112px;
-      transform: rotate(-90deg);
-    }
-
+    .timer-ring-wrap { display: flex; align-items: center; gap: 18px; margin: 6px 0 12px; }
+    .ring-box { position: relative; width: 112px; height: 112px; flex-shrink: 0; }
+    .ring-svg { width: 112px; height: 112px; transform: rotate(-90deg); }
     .ring-bg { fill: none; stroke: #DCF0E4; stroke-width: 9; }
-    .ring-fg {
-      fill: none;
-      stroke: var(--mint);
-      stroke-width: 9;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 0.35s linear;
-    }
-
+    .ring-fg { fill: none; stroke: var(--mint); stroke-width: 9; stroke-linecap: round; transition: stroke-dashoffset 0.35s linear; }
     .ring-time {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: var(--mint-dark);
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--mint-dark);
     }
-
-    .timer-side {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .stage-pills {
-      display: flex;
-      gap: 5px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
+    .timer-side { flex: 1; min-width: 0; }
+    .stage-pills { display: flex; gap: 5px; margin-bottom: 10px; flex-wrap: wrap; }
     .stage-pill {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.75);
-      color: var(--text-sub);
-      border: 1px solid var(--mint-border);
+      font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px;
+      background: rgba(255,255,255,0.75); color: var(--text-sub); border: 1px solid var(--mint-border);
     }
-    .stage-pill.active {
-      background: var(--mint);
-      color: #fff;
-      border-color: var(--mint);
-    }
-
-    .timer-controls {
-      display: flex;
-      gap: 8px;
-    }
-
-    /* ===== SECTION 3: 暖蜜桃實證抽卡（實體卡片風格） ===== */
+    .stage-pill.active { background: var(--mint); color: #fff; border-color: var(--mint); }
+    .timer-controls { display: flex; gap: 8px; }
     .spotlight-card {
-      background: var(--peach-tint);
-      border: 1px solid #F6D8C8;
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 14px rgba(242, 168, 155, 0.12);
+      background: var(--peach-tint); border: 1px solid #F6D8C8; border-radius: var(--radius);
+      padding: 14px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(242,168,155,0.12);
     }
-
-    .spotlight-inner {
-      background: #FFFFFF;
-      border: 1.5px dashed #F1C5B4;
-      border-radius: 15px;
-      padding: 14px;
-    }
-
-    .age-split-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .age-box {
-      border-radius: 11px;
-      padding: 9px 10px;
-      font-size: 12px;
-      border: 1.5px solid transparent;
-      transition: all 0.15s;
-    }
-    .age-box.older { background: var(--lav-tint); color: var(--text); }
-    .age-box.younger { background: var(--pink-tint); color: var(--text); }
-    .age-box.focused.older { border-color: var(--lav); box-shadow: 0 2px 8px rgba(156,140,196,0.18); }
-    .age-box.focused.younger { border-color: var(--pink); box-shadow: 0 2px 8px rgba(226,140,163,0.2); }
-
-    .age-title {
-      font-size: 11px;
-      font-weight: 800;
-      margin-bottom: 3px;
-    }
+    .spotlight-inner { background: #fff; border: 1.5px dashed #F1C5B4; border-radius: 15px; padding: 14px; }
+    .age-split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .age-box { border-radius: 11px; padding: 9px 10px; font-size: 12px; border: 1.5px solid transparent; }
+    .age-box.older { background: var(--lav-tint); }
+    .age-box.younger { background: var(--pink-tint); }
+    .age-box.focused.older { border-color: var(--lav); }
+    .age-box.focused.younger { border-color: var(--pink); }
+    .age-title { font-size: 11px; font-weight: 800; margin-bottom: 3px; }
     .older .age-title { color: var(--lav-dark); }
     .younger .age-title { color: var(--pink-dark); }
-
-    /* ===== SECTION 4: 手帳便條紙打卡區 ===== */
     .memo-card {
-      background: #FFFDF8;
-      border: 1px solid #F3E5C8;
-      border-radius: var(--radius);
-      padding: 18px 16px 16px;
-      margin-bottom: 16px;
-      position: relative;
-      box-shadow: 0 4px 14px rgba(205, 174, 120, 0.09);
+      background: #FFFDF8; border: 1px solid #F3E5C8; border-radius: var(--radius);
+      padding: 18px 16px 16px; margin-bottom: 16px; position: relative;
+      box-shadow: 0 4px 14px rgba(205,174,120,0.09);
     }
-
     .memo-tape {
-      position: absolute;
-      top: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 68px;
-      height: 16px;
-      background: rgba(236, 168, 186, 0.65);
-      border-radius: 4px;
+      position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+      width: 68px; height: 16px; background: rgba(236,168,186,0.65); border-radius: 4px;
     }
-
-    /* Inputs */
     .field { margin-bottom: 11px; }
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-sub);
-      margin-bottom: 5px;
-    }
-
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--text-sub); margin-bottom: 5px; }
     input[type="text"], input[type="url"], input[type="search"], textarea, select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      background: #FFFFFF;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 11px;
+      background: #fff; color: var(--text); font-family: inherit; font-size: 14px; outline: none;
     }
-    input:focus, textarea:focus, select:focus {
-      border-color: var(--pink);
-      box-shadow: 0 0 0 3px rgba(226, 140, 163, 0.14);
-    }
+    input:focus, textarea:focus, select:focus { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(226,140,163,0.14); }
     textarea { resize: vertical; min-height: 68px; }
-
-    /* Segmented & Chips */
-    .segmented {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #F9E6EC;
-      border-radius: 14px;
-      padding: 4px;
-      margin-bottom: 14px;
-    }
-
-    .seg-btn {
-      border: none;
-      background: transparent;
-      padding: 9px 10px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-sub);
-      cursor: pointer;
-    }
-    .seg-btn.active {
-      background: var(--surface);
-      color: var(--pink-dark);
-      box-shadow: 0 2px 6px rgba(214, 130, 155, 0.14);
-    }
-
-    .chip-scroll {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
-    }
+    .segmented { display: grid; grid-template-columns: 1fr 1fr; background: #F9E6EC; border-radius: 14px; padding: 4px; margin-bottom: 14px; }
+    .seg-btn { border: none; background: transparent; padding: 9px 10px; border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--text-sub); cursor: pointer; }
+    .seg-btn.active { background: var(--surface); color: var(--pink-dark); box-shadow: 0 2px 6px rgba(214,130,155,0.14); }
+    .chip-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
     .chip-scroll::-webkit-scrollbar { display: none; }
-
     .chip {
-      flex-shrink: 0;
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-sub);
-      cursor: pointer;
+      flex-shrink: 0; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); font-size: 12px; font-weight: 600; color: var(--text-sub); cursor: pointer;
     }
-    .chip.active {
-      background: var(--pink);
-      border-color: var(--pink);
-      color: #FFFFFF;
-    }
-
-    /* Timeline for 4-week plan */
-    .week-group {
-      margin-bottom: 16px;
-    }
-    .week-header {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--pink-dark);
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .week-header::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-
+    .chip.active { background: var(--pink); border-color: var(--pink); color: #fff; }
+    .week-group { margin-bottom: 16px; }
+    .week-header { font-size: 13px; font-weight: 800; color: var(--pink-dark); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .week-header::after { content: ""; flex: 1; height: 1px; background: var(--border); }
     .timeline-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--pink);
-      border-radius: 14px;
-      padding: 13px 14px;
-      margin-bottom: 10px;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--pink);
+      border-radius: 14px; padding: 13px 14px; margin-bottom: 10px; box-shadow: var(--shadow);
     }
     .timeline-card.steam { border-left-color: var(--mint); }
     .timeline-card.print { border-left-color: var(--lav); }
     .timeline-card.done { opacity: 0.78; background: #FCFAF9; }
-
-    /* Evidence macaron cards */
     .ev-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--pink);
-      border-radius: 16px;
-      padding: 15px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--pink);
+      border-radius: 16px; padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow);
     }
     .ev-card.c0 { border-top-color: #7BB0D6; }
     .ev-card.c1 { border-top-color: #EBC26B; }
     .ev-card.c2 { border-top-color: #A794CF; }
-
-    /* Folder cards for 大秘寶 */
     .folder-card {
-      background: #FFFDFB;
-      border: 1px solid #F3DCE2;
-      border-radius: 0 16px 16px 16px;
-      padding: 14px;
-      margin-top: 18px;
-      margin-bottom: 12px;
-      position: relative;
-      box-shadow: var(--shadow);
+      background: #FFFDFB; border: 1px solid #F3DCE2; border-radius: 0 16px 16px 16px;
+      padding: 14px; margin-top: 18px; margin-bottom: 12px; position: relative; box-shadow: var(--shadow);
     }
     .folder-tab {
-      position: absolute;
-      top: -22px;
-      left: -1px;
-      background: var(--pink-tint);
-      border: 1px solid #F3DCE2;
-      border-bottom: none;
-      border-radius: 10px 10px 0 0;
-      padding: 3px 11px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--pink-dark);
+      position: absolute; top: -22px; left: -1px; background: var(--pink-tint);
+      border: 1px solid #F3DCE2; border-bottom: none; border-radius: 10px 10px 0 0;
+      padding: 3px 11px; font-size: 11px; font-weight: 700; color: var(--pink-dark);
     }
-
-    /* Standard item card for 教具 */
-    .mat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 13px 14px;
-      margin-bottom: 9px;
-      cursor: pointer;
+    .mat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 13px 14px; margin-bottom: 9px; cursor: pointer; }
+    .settings-card { background: var(--lav-tint); border: 1px solid var(--lav-border); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
+    .err-box {
+      display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      background: #FFF0F2; border: 1px solid #F3B8C2; color: #A63A4F; font-size: 12px; line-height: 1.5;
     }
-
-    /* Settings Lavender Card */
-    .settings-card {
-      background: var(--lav-tint);
-      border: 1px solid var(--lav-border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
-    /* Diary Log Card */
-    .diary-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 13px 14px;
-      margin-bottom: 10px;
-    }
-    .diary-quote {
-      margin-top: 7px;
-      background: var(--pink-tint);
-      border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 13px;
-      color: var(--text);
-    }
-
-    /* Badges & details */
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--pink-tint);
-      color: var(--pink-dark);
-    }
+    .diary-card { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 13px 14px; margin-bottom: 10px; }
+    .diary-quote { margin-top: 7px; background: var(--pink-tint); border-radius: 10px; padding: 8px 11px; font-size: 13px; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--pink-tint); color: var(--pink-dark); }
     .badge-mint { background: var(--mint-tint); color: var(--mint-dark); }
     .badge-lav { background: var(--lav-tint); color: var(--lav-dark); }
     .badge-peach { background: var(--peach-tint); color: #B5644C; }
-
-    .item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
+    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .item-title { font-size: 15px; font-weight: 800; margin: 0; }
     .item-meta { font-size: 12px; color: var(--text-sub); margin-top: 4px; }
-
-    .detail-box {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      font-size: 13px;
-    }
+    .detail-box { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 13px; }
     .detail-row { margin-bottom: 7px; }
     .detail-row:last-child { margin-bottom: 0; }
-    .detail-label {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--text-muted);
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    /* Bottom Nav */
+    .detail-label { font-size: 11px; font-weight: 800; color: var(--text-muted); display: block; margin-bottom: 2px; }
     .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
       padding: 8px 6px calc(8px + var(--safe-bottom));
     }
-
     .nav-btn {
-      border: none;
-      background: transparent;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      padding: 4px 0;
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
+      border: none; background: transparent; display: flex; flex-direction: column; align-items: center;
+      gap: 3px; padding: 4px 0; color: var(--text-muted); font-size: 11px; font-weight: 700; cursor: pointer;
     }
-
-    .nav-btn svg {
-      width: 22px;
-      height: 22px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.9;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
+    .nav-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
     .nav-btn.active { color: var(--pink-dark); }
-
-    /* Modal & Toast */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(74, 52, 59, 0.38);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-    }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(74,52,59,0.38); display: none; align-items: flex-end; justify-content: center; }
     .modal-backdrop.open { display: flex; }
-
-    .modal-sheet {
-      width: 100%;
-      max-width: 640px;
-      background: var(--surface);
-      border-radius: 22px 22px 0 0;
-      padding: 20px 18px calc(22px + var(--safe-bottom));
-    }
-
+    .modal-sheet { width: 100%; max-width: 640px; background: var(--surface); border-radius: 22px 22px 0 0; padding: 20px 18px calc(22px + var(--safe-bottom)); }
     .toast {
-      position: fixed;
-      left: 50%;
-      bottom: calc(88px + var(--safe-bottom));
-      transform: translateX(-50%) translateY(16px);
-      background: #5C3D47;
-      color: #FFFFFF;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s;
-      z-index: 80;
-      white-space: nowrap;
+      position: fixed; left: 50%; bottom: calc(88px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(16px); background: #5C3D47; color: #fff;
+      padding: 9px 16px; border-radius: 999px; font-size: 13px; opacity: 0;
+      pointer-events: none; transition: all 0.2s; z-index: 80; white-space: nowrap;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    .empty-note {
-      text-align: center;
-      padding: 24px 12px;
-      color: var(--text-muted);
-      font-size: 13px;
-    }
+    .empty-note { text-align: center; padding: 24px 12px; color: var(--text-muted); font-size: 13px; }
   </style>
 </head>
 <body>
-
   <header class="app-header">
     <div>
       <div class="brand-title"><span class="brand-dot"></span>寶貝共學</div>
@@ -749,7 +262,6 @@
   </header>
 
   <main>
-    <!-- TAB 1: 今日 -->
     <section class="view active" id="view-today">
       <div class="pill-row" id="targetPills">
         <button class="pill active" data-target="both" type="button">姊妹一起</button>
@@ -757,25 +269,15 @@
         <button class="pill" data-target="younger" type="button">妹妹</button>
       </div>
 
-      <!-- 區塊 1: 本週主線 Hero 粉嫩漸層卡 -->
       <div class="hero-progress-card">
         <div class="card-header">
           <h2 class="card-title">本週主線進度</h2>
           <button class="btn btn-soft btn-sm" id="editProgressBtn" type="button">調整進度</button>
         </div>
         <div class="progress-grid">
-          <div class="prog-tile t-abc" onclick="openProgressModal()">
-            <div class="prog-label">英文 ABC</div>
-            <div class="prog-val" id="valLetter">Aa</div>
-          </div>
-          <div class="prog-tile t-zhu" onclick="openProgressModal()">
-            <div class="prog-label">注音 ㄅㄆㄇ</div>
-            <div class="prog-val" id="valZhuyin">ㄅ</div>
-          </div>
-          <div class="prog-tile t-math" onclick="openProgressModal()">
-            <div class="prog-label">數學主線</div>
-            <div class="prog-val" id="valMath">L1</div>
-          </div>
+          <div class="prog-tile t-abc" onclick="openProgressModal()"><div class="prog-label">英文 ABC</div><div class="prog-val" id="valLetter">Aa</div></div>
+          <div class="prog-tile t-zhu" onclick="openProgressModal()"><div class="prog-label">注音 ㄅㄆㄇ</div><div class="prog-val" id="valZhuyin">ㄅ</div></div>
+          <div class="prog-tile t-math" onclick="openProgressModal()"><div class="prog-label">數學主線</div><div class="prog-val" id="valMath">L1</div></div>
         </div>
         <div class="jy-shelf">
           <div class="jy-shelf-title">對應 JY 四套讀本</div>
@@ -783,7 +285,6 @@
         </div>
       </div>
 
-      <!-- 區塊 2: 奶油薄荷圓環計時器 -->
       <div class="timer-card">
         <div class="card-header" style="margin-bottom:8px;">
           <h2 class="card-title" style="color:var(--mint-dark);">共學倒數計時</h2>
@@ -803,9 +304,9 @@
           </div>
           <div class="timer-side">
             <div class="stage-pills" id="stagePills">
-              <span class="stage-pill active" data-stage="0">3分暖身</span>
-              <span class="stage-pill" data-stage="1">10分核心</span>
-              <span class="stage-pill" data-stage="2">2分收尾</span>
+              <span class="stage-pill active">3分暖身</span>
+              <span class="stage-pill">10分核心</span>
+              <span class="stage-pill">2分收尾</span>
             </div>
             <div class="timer-controls">
               <button class="btn btn-mint btn-sm" id="timerToggleBtn" type="button" style="flex:1; padding:9px;">開始計時</button>
@@ -815,7 +316,6 @@
         </div>
       </div>
 
-      <!-- 區塊 3: 暖蜜桃實證抽卡 -->
       <div class="spotlight-card">
         <div class="card-header" style="margin-bottom:10px;">
           <h2 class="card-title" style="color:#A85942;">今天抽一張陪玩卡</h2>
@@ -824,7 +324,6 @@
         <div class="spotlight-inner" id="todaySpotlight"></div>
       </div>
 
-      <!-- 區塊 4: 手帳便條紙打卡區 -->
       <div class="memo-card">
         <div class="memo-tape"></div>
         <div class="card-header">
@@ -852,7 +351,6 @@
       </div>
     </section>
 
-    <!-- TAB 2: 課表與實證 -->
     <section class="view" id="view-plan">
       <div class="segmented">
         <button class="seg-btn active" data-sub="fourweek" type="button">4週零列印課表</button>
@@ -862,7 +360,6 @@
       <div id="sub-evidence" style="display:none;"></div>
     </section>
 
-    <!-- TAB 3: 教具大秘寶 -->
     <section class="view" id="view-library">
       <div class="segmented">
         <button class="seg-btn active" data-lib="materials" type="button">家中教具</button>
@@ -875,7 +372,6 @@
       <div id="libList"></div>
     </section>
 
-    <!-- TAB 4: 紀錄與設定 -->
     <section class="view" id="view-logs">
       <div class="settings-card">
         <div class="card-header">
@@ -891,6 +387,7 @@
           <input type="text" id="gasTokenInput" placeholder="co-learn-2026">
         </div>
         <button class="btn btn-lav btn-full" id="saveSyncBtn" type="button">儲存並同步試算表</button>
+        <div class="err-box" id="syncErrorBox"></div>
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; margin: 6px 2px 10px;">
@@ -901,30 +398,19 @@
     </section>
   </main>
 
-  <!-- 調整進度 Modal -->
   <div class="modal-backdrop" id="progressModal">
     <div class="modal-sheet">
       <div class="card-header">
         <h3 class="card-title">調整主線進度</h3>
         <button class="btn btn-soft btn-sm" id="closeProgressModal" type="button">關閉</button>
       </div>
-      <div class="field">
-        <label for="editLetter">英文字母（例如 Aa、Bb、Ii）</label>
-        <input type="text" id="editLetter">
-      </div>
-      <div class="field">
-        <label for="editZhuyin">注音進度（例如 ㄅ、ㄆ、ㄝ）</label>
-        <input type="text" id="editZhuyin">
-      </div>
-      <div class="field">
-        <label for="editMath">數學進度（例如 L1、L2）</label>
-        <input type="text" id="editMath">
-      </div>
+      <div class="field"><label for="editLetter">英文字母（例如 Aa、Bb、Ii）</label><input type="text" id="editLetter"></div>
+      <div class="field"><label for="editZhuyin">注音進度（例如 ㄅ、ㄆ、ㄝ）</label><input type="text" id="editZhuyin"></div>
+      <div class="field"><label for="editMath">數學進度（例如 L1、L2）</label><input type="text" id="editMath"></div>
       <button class="btn btn-pink btn-full" id="saveProgressBtn" type="button">更新並同步</button>
     </div>
   </div>
 
-  <!-- 底部導覽列 -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-view="today" type="button">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -954,427 +440,231 @@
     const DEMO_DATA = {
       syncedAt: null,
       progress: { currentLetter: 'Aa', currentZhuyin: 'ㄅ', currentMath: 'L1' },
-      jyBooks: [
-        {
-          '字母JPR': 'Aa',
-          'JPR 讀本 (核心發音)': 'Bk 19: Short a (Ant/Apple)',
-          'Forward Phonics (拼讀練習)': 'Story 1: Sam, Dan, Nat (練習短母音 a)',
-          'Learn to Read (LTR) (主題故事)': 'Step 1-5: Is It Alive? (Ants)',
-          'JYSW (常見字/單字)': 'Bk 9: Animal Babies (Ant, Animal)'
-        },
-        {
-          '字母JPR': 'Ii',
-          'JPR 讀本 (核心發音)': 'Bk 21: Short i (Igloo/In)',
-          'Forward Phonics (拼讀練習)': 'Story 3: Dip in (練習短母音 i)',
-          'Learn to Read (LTR) (主題故事)': 'Step 1-5: Is It Alive? (Insects) / Step 1-10: My New Backpack',
-          'JYSW (常見字/單字)': 'Bk 8: My Home (含 Igloo) / Bk 43: In the Water'
-        }
-      ],
-      evidenceCards: [
-        {
-          '卡片編號': 'C001',
-          '主題包分類': '空間建構與專注力',
-          '生活卡關標籤': '積木玩兩分鐘就散場／只會亂疊',
-          '一句實證白話': '15分鐘積木時間裡加入「圖卡提示」做半結構挑戰，孩子跨過初期卡關後，空間建構複雜度反而比純自由玩更高。',
-          '現有對應教具': 'R62平衡建築師、R63建構建築師、R95 3D森林樂園、R108阿布建築師、R132加加積木',
-          '無教具居家替代方案': '任一木頭積木/紙杯＋翻開繪本裡的小橋或房子插圖當圖卡',
-          '15分鐘三段腳本(3+10+2)': '0-3分看圖找結構(橋洞/屋頂形狀) → 3-12分照圖蓋出主體再加自創機關 → 12-15分聊聊剛才哪裡最容易倒、怎麼救回來的',
-          '雙寶分齡微調(姊姊/妹妹)': '姊姊：照圖完成後多加1個自創機關(如圍牆/煙囪)；妹妹：先立穩兩根柱子再放上橋面'
-        },
-        {
-          '卡片編號': 'C002',
-          '主題包分類': '數感與邏輯具象化',
-          '生活卡關標籤': '抗拒紙本算術／抽象加減與等號無感',
-          '一句實證白話': '透過天平實體平衡與方塊拆解，把抽象的「等於」與「合成分解」變成看得見摸得到的重量與長度。',
-          '現有對應教具': 'R68 Numberblocks天秤、R69-R70方塊、R84阿步的蘋果店、R59花園分合板、R39 LÜK VX天秤題',
-          '無教具居家替代方案': '居家衣架自製簡易天平＋20顆樂高/硬幣或紅豆',
-          '15分鐘三段腳本(3+10+2)': '0-3分選1張目標數卡(如7) → 3-12分左盤放7，右盤輪流試出不同組合(3+4、2+5)讓天平平衡 → 12-15分用口語說出今天找到幾種湊成7的方法',
-          '雙寶分齡微調(姊姊/妹妹)': '姊姊：挑戰LÜK VX天秤題並用實物驗證；妹妹：放方塊觀察哪邊重、把兩邊配到一樣平'
-        },
-        {
-          '卡片編號': 'C003',
-          '主題包分類': '情緒與社交互動',
-          '生活卡關標籤': '姊妹搶玩具／衝突後說不出委屈',
-          '一句實證白話': '透過非威脅性的第三人稱情境卡與感官降溫工具，協助學齡前幼兒先冷靜身體、再為情緒命名與練習換位思考。',
-          '現有對應教具': 'R40 Miniland換位思考情緒識別、R41感官情緒活動板、R135康軒情緒變臉魔方、R125-R128擬真動物',
-          '無教具居家替代方案': '鏡子(照表情)＋兩隻布偶＋一張白紙畫天氣表情(太陽/烏雲/閃電)',
-          '15分鐘三段腳本(3+10+2)': '0-3分摸感官板或轉魔方深呼吸降溫 → 3-12分抽1張校園情境卡，用動物公仔演「小熊遇到這件事可以怎麼說」 → 12-15分讓姊妹選1個明天想試的和平句型',
-          '雙寶分齡微調(姊姊/妹妹)': '姊姊：練習說出雙邊感受與提出解決方案；妹妹：用表情卡配對開心/生氣/難過並跟著動物唸一遍'
-        }
-      ],
-      fourWeekPlan: [
-        {
-          '週次': '第1週', '類型': '週三實證抽卡', '主題標題': '空間建構與專注力', '對應實證卡/集數': 'C001',
-          '零列印教具與大秘寶搭配': 'R62平衡建築師/R63建構建築師/R132加加積木＋平板開04/玩教具類別圖卡',
-          '執行重點(15-25分)': '0-3分看圖找結構→3-12分照圖蓋主體(姊姊加自創機關、妹妹立柱放橋面)→12-15分聊怎麼救回倒塌',
-          '完成狀態': '未完成', '實作筆記': ''
-        },
-        {
-          '週次': '第1週', '類型': '週六STEAM', '主題標題': '發現影子(光影探索)', '對應實證卡/集數': 'Tumble Leaf 1B',
-          '零列印教具與大秘寶搭配': '手電筒＋讀本 JYSW #30(sky/moon)＋與狗店長樂讀詩日月星空',
-          '執行重點(15-25分)': '先看10分動畫→關燈在牆上玩手影，觀察手靠近與遠離時影子變大變小',
-          '完成狀態': '未完成', '實作筆記': ''
-        },
-        {
-          '週次': '第2週', '類型': '週三實證抽卡', '主題標題': '數感與邏輯具象化', '對應實證卡/集數': 'C002',
-          '零列印教具與大秘寶搭配': 'R68 Numberblocks天秤/R69-R70方塊/R39 LÜK VX天秤題',
-          '執行重點(15-25分)': '0-3分選目標數卡(如7)→3-12分用天秤與方塊試不同組合→12-15分口述幾種湊法',
-          '完成狀態': '未完成', '實作筆記': ''
-        }
-      ],
-      materials: [
-        {
-          '品牌': 'KIDSREAD', '教材名稱': 'JPR自然發音', '類型': '英文教材', '主要訓練目標': '自然發音、語感培養',
-          '建議適齡與分齡重點': '3-5歲自然發音入門；姊姊練拼音規則與跟讀、妹妹聽韻文唱讀',
-          '適用情境與生活卡關': '英語發音啟蒙、每日ABC固定進度、語感建立',
-          '15分鐘延伸應用與跨教具混搭': '搭配R21 CVC拼音火箭與R156擴充字卡做每週目標字母拼讀挑戰'
-        },
-        {
-          '品牌': 'KIDSREAD', '教材名稱': 'ㄅㄆㄇ注音學習全套', '類型': '點讀繪本/教具', '主要訓練目標': '注音符號認讀、拼音邏輯',
-          '建議適齡與分齡重點': '3-4歲共讀/5-6歲自讀；姊姊玩故事王國與拼音機器人、妹妹從商店街認符號',
-          '適用情境與生活卡關': '幼小銜接注音卡關、在家模擬正音班、每日ㄅㄆㄇ主線',
-          '15分鐘延伸應用與跨教具混搭': '在家裡物品貼注音便利貼玩尋寶拼音；混搭R105ㄅㄆㄇ天空城桌遊複習'
-        }
-      ],
-      treasures: [
-        {
-          '資源名稱': '01_點讀筆與延伸資源 / Kidsread延伸資源', '主題分類': '01_點讀筆與延伸資源',
-          '說明/提取碼': '主力點讀延伸（含家長手冊、55+編號系列與單檔PDF）',
-          '雲端連結': 'https://drive.google.com/',
-          '資料夾實際內容摘要': '含40週全能英語閱讀啟蒙計畫表、JPR/JYSW/FP/L2R索引、ㄅㄆㄇ商店街37頁。',
-          '15分鐘共學延伸與現有教具搭配': '直接套用40週閱讀啟蒙計畫排家中JPR/JYSW/FP/L2R。'
-        }
-      ],
+      jyBooks: [{ '字母JPR': 'Aa', 'JPR 讀本 (核心發音)': 'Bk 19: Short a (Ant/Apple)', 'Forward Phonics (拼讀練習)': 'Story 1: Sam, Dan, Nat', 'Learn to Read (LTR) (主題故事)': 'Step 1-5: Is It Alive? (Ants)', 'JYSW (常見字/單字)': 'Bk 9: Animal Babies' }],
+      evidenceCards: [{
+        '卡片編號': 'C001', '主題包分類': '空間建構與專注力', '生活卡關標籤': '積木玩兩分鐘就散場／只會亂疊',
+        '一句實證白話': '15分鐘積木時間裡加入「圖卡提示」做半結構挑戰，孩子跨過初期卡關後，空間建構複雜度反而比純自由玩更高。',
+        '現有對應教具': 'R62平衡建築師、R63建構建築師、R132加加積木',
+        '無教具居家替代方案': '任一木頭積木/紙杯＋繪本裡的小橋或房子插圖當圖卡',
+        '15分鐘三段腳本(3+10+2)': '0-3分看圖找結構 → 3-12分照圖蓋出主體再加自創機關 → 12-15分聊聊剛才哪裡最容易倒、怎麼救回來的',
+        '雙寶分齡微調(姊姊/妹妹)': '姊姊：照圖完成後多加1個自創機關；妹妹：先立穩兩根柱子再放上橋面'
+      }],
+      fourWeekPlan: [{
+        '週次': '第1週', '類型': '週三實證抽卡', '主題標題': '空間建構與專注力',
+        '零列印教具與大秘寶搭配': 'R62平衡建築師/R132加加積木＋平板開04/玩教具類別圖卡',
+        '執行重點(15-25分)': '0-3分看圖找結構→3-12分照圖蓋主體→12-15分聊怎麼救回倒塌', '完成狀態': '未完成'
+      }],
+      materials: [{
+        '品牌': 'KIDSREAD', '教材名稱': 'JPR自然發音', '類型': '英文教材', '主要訓練目標': '自然發音、語感培養',
+        '建議適齡與分齡重點': '姊姊練拼音規則與跟讀、妹妹聽韻文唱讀', '適用情境與生活卡關': '每日ABC固定進度', '15分鐘延伸應用與跨教具混搭': '搭配R21 CVC拼音火箭'
+      }],
+      treasures: [{
+        '資源名稱': '01_點讀筆與延伸資源 / Kidsread延伸資源', '主題分類': '01_點讀筆與延伸資源',
+        '說明/提取碼': '主力點讀延伸', '雲端連結': 'https://drive.google.com/',
+        '資料夾實際內容摘要': '含40週英語閱讀啟蒙計畫表與家長手冊', '15分鐘共學延伸與現有教具搭配': '對應JPR/JYSW/FP/L2R'
+      }],
       logs: []
     };
 
-    let cfg = loadCfg();
-    let appData = loadData();
-    let selectedTarget = 'both';
-    let spotlightIdx = 0;
-    let planSub = 'fourweek';
-    let libSub = 'materials';
-    let libChip = '全部';
-    let expandedIds = new Set();
+    let cfg = (() => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY_CFG)) || { url: '', token: 'co-learn-2026' }; } catch { return { url: '', token: 'co-learn-2026' }; } })();
+    let appData = (() => { try { const d = JSON.parse(localStorage.getItem(STORAGE_KEY_DATA)); return d && d.progress ? d : structuredClone(DEMO_DATA); } catch { return structuredClone(DEMO_DATA); } })();
+    let selectedTarget = 'both', spotlightIdx = 0, planSub = 'fourweek', libSub = 'materials', libChip = '全部', expandedIds = new Set();
+    let timerTotalSec = 900, timerRemainingSec = 900, timerRunning = false, timerEndAt = null, timerTick = null;
 
-    let timerTotalSec = 15 * 60;
-    let timerRemainingSec = 15 * 60;
-    let timerRunning = false;
-    let timerEndAt = null;
-    let timerTick = null;
-
-    function loadCfg() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY_CFG)) || { url: '', token: 'co-learn-2026' }; }
-      catch { return { url: '', token: 'co-learn-2026' }; }
-    }
-    function saveCfg() { localStorage.setItem(STORAGE_KEY_CFG, JSON.stringify(cfg)); }
-    function loadData() {
-      try {
-        const cached = JSON.parse(localStorage.getItem(STORAGE_KEY_DATA));
-        return cached && cached.progress ? cached : structuredClone(DEMO_DATA);
-      } catch { return structuredClone(DEMO_DATA); }
-    }
-    function saveData() { localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(appData)); }
+    const saveCfg = () => localStorage.setItem(STORAGE_KEY_CFG, JSON.stringify(cfg));
+    const saveData = () => localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(appData));
+    const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 
     function showToast(msg) {
       const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove('show'), 2400);
-    }
-
-    function esc(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
-
-    function setDateHeader() {
-      const d = new Date();
-      const days = ['日','一','二','三','四','五','六'];
-      document.getElementById('todayLabel').textContent = `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}（週${days[d.getDay()]}）`;
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2500);
     }
 
     function updateSyncIndicator(state, text) {
       document.getElementById('syncDot').className = 'sync-dot' + (state ? ' ' + state : '');
       document.getElementById('syncText').textContent = text;
       document.getElementById('lastSyncLabel').textContent = appData.syncedAt
-        ? new Date(appData.syncedAt).toLocaleString('zh-TW', { hour12: false })
-        : '尚未連線（示範資料）';
+        ? new Date(appData.syncedAt).toLocaleString('zh-TW', { hour12: false }) : '尚未連線（示範資料）';
     }
 
     async function syncFromGAS(silent = false) {
-      if (!cfg.url) {
+      let rawUrl = (cfg.url || '').trim().split('?')[0];
+      const errBox = document.getElementById('syncErrorBox');
+      if (!rawUrl) {
         updateSyncIndicator('', '示範資料');
-        if (!silent) showToast('請先到「紀錄」貼上 GAS 網址');
+        if (!silent) showToast('請先在「紀錄」貼上 GAS 網址');
+        return;
+      }
+      if (!rawUrl.includes('script.google.com/macros/s/') || !rawUrl.endsWith('/exec')) {
+        updateSyncIndicator('', '網址格式不對');
+        errBox.textContent = '網址格式不正確：請確認是 https://script.google.com/macros/s/.../exec 結尾（不要貼成 /dev 或試算表網址）。';
+        errBox.style.display = 'block';
         return;
       }
       updateSyncIndicator('busy', '同步中…');
+      errBox.style.display = 'none';
       try {
-        const sep = cfg.url.includes('?') ? '&' : '?';
-        const res = await fetch(`${cfg.url}${sep}api=1&token=${encodeURIComponent(cfg.token || '')}`);
-        const json = await res.json();
-        if (!json.ok) throw new Error(json.error || '同步失敗');
+        const res = await fetch(`${rawUrl}?api=1&token=${encodeURIComponent((cfg.token || '').trim())}`, { method: 'GET', redirect: 'follow' });
+        const text = await res.text();
+        let json;
+        try { json = JSON.parse(text); }
+        catch { throw new Error('GAS 回傳的不是資料而是網頁！請到 Apps Script → 管理部署作業 → 選「建立新版本」，並確認「誰可以存取」為「所有人」。'); }
+        if (!json.ok) throw new Error(json.error === 'Invalid token' ? '金鑰不符：請確認這裡的金鑰與 Code.gs 裡的 API_TOKEN 一致。' : (json.error || '同步失敗'));
         appData = {
           syncedAt: json.syncedAt || new Date().toISOString(),
           progress: json.progress || appData.progress,
-          jyBooks: json.jyBooks || [],
-          materials: json.materials || [],
-          treasures: json.treasures || [],
-          evidenceCards: json.evidenceCards || [],
-          fourWeekPlan: json.fourWeekPlan || [],
-          logs: json.logs || []
+          jyBooks: json.jyBooks || [], materials: json.materials || [],
+          treasures: json.treasures || [], evidenceCards: json.evidenceCards || [],
+          fourWeekPlan: json.fourWeekPlan || [], logs: json.logs || []
         };
-        saveData();
-        renderAll();
-        updateSyncIndicator('ok', '已同步');
-        if (!silent) showToast('已從《共學資料》同步最新內容');
-      } catch {
+        saveData(); renderAll(); updateSyncIndicator('ok', '已同步');
+        if (!silent) showToast('已成功同步《共學資料》！');
+      } catch (err) {
         updateSyncIndicator('', '同步失敗');
-        if (!silent) showToast('同步失敗，請確認 GAS 網址與金鑰');
+        errBox.textContent = '同步失敗原因：' + (err.message || '連線異常，請確認 GAS 權限是否設為「所有人」。');
+        errBox.style.display = 'block';
+        if (!silent) showToast('同步失敗，請看下方紅色說明');
       }
     }
 
     async function postToGAS(payload) {
-      if (!cfg.url) return { ok: false, offline: true };
-      const res = await fetch(cfg.url, {
-        method: 'POST',
+      const rawUrl = (cfg.url || '').trim().split('?')[0];
+      if (!rawUrl) return { ok: false, offline: true };
+      const res = await fetch(rawUrl, {
+        method: 'POST', redirect: 'follow',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ ...payload, token: cfg.token || '' })
+        body: JSON.stringify({ ...payload, token: (cfg.token || '').trim() })
       });
       return await res.json();
     }
 
     function splitAgeTips(raw) {
       const s = String(raw || '');
-      const olderM = s.match(/姊姊[：:]([^；;]+)/);
-      const youngerM = s.match(/妹妹[：:]([^；;]+)/);
-      return {
-        older: olderM ? olderM[1].trim() : s || '依姊姊步調延伸挑戰',
-        younger: youngerM ? youngerM[1].trim() : s || '依妹妹步調輕鬆操作'
-      };
+      const o = s.match(/姊姊[：:]([^；;]+)/), y = s.match(/妹妹[：:]([^；;]+)/);
+      return { older: o ? o[1].trim() : s || '依姊姊步調延伸挑戰', younger: y ? y[1].trim() : s || '依妹妹步調輕鬆操作' };
     }
 
     function renderToday() {
-      const p = appData.progress || {};
-      const letter = p.currentLetter || 'Aa';
+      const p = appData.progress || {}, letter = p.currentLetter || 'Aa';
       document.getElementById('valLetter').textContent = letter;
       document.getElementById('valZhuyin').textContent = p.currentZhuyin || 'ㄅ';
       document.getElementById('valMath').textContent = p.currentMath || 'L1';
-
       const jy = (appData.jyBooks || []).find(b => (b['字母JPR'] || '').toLowerCase() === letter.toLowerCase());
-      const jyBox = document.getElementById('jyBooksBox');
-      if (jy) {
-        const rows = [
-          ['JPR', jy['JPR 讀本 (核心發音)']],
-          ['FP', jy['Forward Phonics (拼讀練習)']],
-          ['LTR', jy['Learn to Read (LTR) (主題故事)']],
-          ['JYSW', jy['JYSW (常見字/單字)']]
-        ].filter(r => r[1]);
-        jyBox.innerHTML = rows.map(([t, v]) => `<div class="jy-item"><span class="jy-tag">${esc(t)}</span><span>${esc(v)}</span></div>`).join('');
-      } else {
-        jyBox.innerHTML = `<div style="font-size:13px; color:var(--text-muted);">試算表尚未找到字母 ${esc(letter)} 的讀本。</div>`;
-      }
+      document.getElementById('jyBooksBox').innerHTML = jy
+        ? [['JPR', jy['JPR 讀本 (核心發音)']], ['FP', jy['Forward Phonics (拼讀練習)']], ['LTR', jy['Learn to Read (LTR) (主題故事)']], ['JYSW', jy['JYSW (常見字/單字)']]]
+            .filter(r => r[1]).map(([t, v]) => `<div class="jy-item"><span class="jy-tag">${esc(t)}</span><span>${esc(v)}</span></div>`).join('')
+        : `<div style="font-size:13px;color:var(--text-muted);">試算表尚未找到字母 ${esc(letter)} 的讀本。</div>`;
 
       const cards = appData.evidenceCards || [];
       const spot = document.getElementById('todaySpotlight');
-      if (!cards.length) {
-        spot.innerHTML = `<div class="empty-note">尚未載入實證共學包卡片</div>`;
-        return;
-      }
-      const c = cards[spotlightIdx % cards.length];
-      const tips = splitAgeTips(c['雙寶分齡微調(姊姊/妹妹)']);
+      if (!cards.length) { spot.innerHTML = `<div class="empty-note">尚未載入實證共學包卡片</div>`; return; }
+      const c = cards[spotlightIdx % cards.length], tips = splitAgeTips(c['雙寶分齡微調(姊姊/妹妹)']);
       spot.innerHTML = `
-        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
           <span class="badge">${esc(c['卡片編號'])} · ${esc(c['主題包分類'])}</span>
           <span class="badge badge-peach">${esc(c['生活卡關標籤'])}</span>
         </div>
-        <div style="font-size:14px; font-weight:600; margin-bottom:8px;">${esc(c['一句實證白話'])}</div>
-        <div class="detail-row">
-          <span class="detail-label">15 分鐘三段腳本</span>
-          <div style="font-size:13px;">${esc(c['15分鐘三段腳本(3+10+2)'])}</div>
-        </div>
+        <div style="font-size:14px;font-weight:600;margin-bottom:8px;">${esc(c['一句實證白話'])}</div>
+        <div class="detail-row"><span class="detail-label">15 分鐘三段腳本</span><div style="font-size:13px;">${esc(c['15分鐘三段腳本(3+10+2)'])}</div></div>
         <div class="age-split-grid">
-          <div class="age-box older ${selectedTarget === 'older' ? 'focused' : ''}">
-            <div class="age-title">姊姊微調</div>
-            <div>${esc(tips.older)}</div>
-          </div>
-          <div class="age-box younger ${selectedTarget === 'younger' ? 'focused' : ''}">
-            <div class="age-title">妹妹微調</div>
-            <div>${esc(tips.younger)}</div>
-          </div>
+          <div class="age-box older ${selectedTarget === 'older' ? 'focused' : ''}"><div class="age-title">姊姊微調</div><div>${esc(tips.older)}</div></div>
+          <div class="age-box younger ${selectedTarget === 'younger' ? 'focused' : ''}"><div class="age-title">妹妹微調</div><div>${esc(tips.younger)}</div></div>
         </div>
-        <div style="margin-top:11px; display:flex; gap:8px;">
-          <button class="btn btn-pink btn-sm" type="button" onclick="useCardForLog('${esc(c['卡片編號'] + ' ' + c['主題包分類'])}')">帶入今日打卡</button>
-        </div>
-      `;
+        <div style="margin-top:11px;"><button class="btn btn-pink btn-sm" type="button" onclick="useCardForLog('${esc(c['卡片編號'] + ' ' + c['主題包分類'])}')">帶入今日打卡</button></div>`;
     }
 
-    window.useCardForLog = function(label) {
-      document.getElementById('logTheme').value = label;
-      showToast('已帶入「今天玩的教材」');
-    };
+    window.useCardForLog = label => { document.getElementById('logTheme').value = label; showToast('已帶入「今天玩的教材」'); };
 
     function renderPlan() {
-      const fwEl = document.getElementById('sub-fourweek');
-      const evEl = document.getElementById('sub-evidence');
-
+      const fwEl = document.getElementById('sub-fourweek'), evEl = document.getElementById('sub-evidence');
       const plans = appData.fourWeekPlan || [];
-      if (!plans.length) {
-        fwEl.innerHTML = `<div class="empty-note">尚未載入 4 週零列印課表</div>`;
-      } else {
+      if (!plans.length) { fwEl.innerHTML = `<div class="empty-note">尚未載入 4 週零列印課表</div>`; }
+      else {
         const groups = {};
-        plans.forEach((p, idx) => {
-          const wk = p['週次'] || '未分類';
-          if (!groups[wk]) groups[wk] = [];
-          groups[wk].push({ ...p, _idx: idx });
-        });
+        plans.forEach((p, idx) => { const wk = p['週次'] || '未分類'; (groups[wk] = groups[wk] || []).push({ ...p, _idx: idx }); });
         fwEl.innerHTML = Object.entries(groups).map(([wk, list]) => `
-          <div class="week-group">
-            <div class="week-header">${esc(wk)}</div>
+          <div class="week-group"><div class="week-header">${esc(wk)}</div>
             ${list.map(p => {
               const done = (p['完成狀態'] || '').includes('完成') && !(p['完成狀態'] || '').includes('未');
-              const type = p['類型'] || '';
-              const cls = type.includes('STEAM') ? 'steam' : (type.includes('列印') ? 'print' : '');
-              const badgeCls = type.includes('STEAM') ? 'badge-mint' : (type.includes('列印') ? 'badge-lav' : '');
-              return `
-                <div class="timeline-card ${cls} ${done ? 'done' : ''}">
-                  <div class="item-top">
-                    <div>
-                      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:5px;">
-                        <span class="badge ${badgeCls}">${esc(type)}</span>
-                        ${done ? '<span class="badge badge-mint">已完成</span>' : ''}
-                      </div>
-                      <h3 class="item-title">${esc(p['主題標題'])}</h3>
-                    </div>
-                    <button class="btn ${done ? 'btn-soft' : 'btn-pink'} btn-sm" type="button" onclick="togglePlanDone(${p._idx})">
-                      ${done ? '改未完成' : '完成'}
-                    </button>
-                  </div>
-                  <div class="detail-box">
-                    <div class="detail-row"><span class="detail-label">教具與大秘寶</span>${esc(p['零列印教具與大秘寶搭配'])}</div>
-                    <div class="detail-row"><span class="detail-label">執行重點</span>${esc(p['執行重點(15-25分)'])}</div>
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        `).join('');
+              const type = p['類型'] || '', cls = type.includes('STEAM') ? 'steam' : (type.includes('列印') ? 'print' : '');
+              const bCls = type.includes('STEAM') ? 'badge-mint' : (type.includes('列印') ? 'badge-lav' : '');
+              return `<div class="timeline-card ${cls} ${done ? 'done' : ''}">
+                <div class="item-top"><div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
+                  <span class="badge ${bCls}">${esc(type)}</span>${done ? '<span class="badge badge-mint">已完成</span>' : ''}
+                </div><h3 class="item-title">${esc(p['主題標題'])}</h3></div>
+                <button class="btn ${done ? 'btn-soft' : 'btn-pink'} btn-sm" type="button" onclick="togglePlanDone(${p._idx})">${done ? '改未完成' : '完成'}</button></div>
+                <div class="detail-box">
+                  <div class="detail-row"><span class="detail-label">教具與大秘寶</span>${esc(p['零列印教具與大秘寶搭配'])}</div>
+                  <div class="detail-row"><span class="detail-label">執行重點</span>${esc(p['執行重點(15-25分)'])}</div>
+                </div></div>`;
+            }).join('')}</div>`).join('');
       }
-
       const cards = appData.evidenceCards || [];
-      if (!cards.length) {
-        evEl.innerHTML = `<div class="empty-note">尚未載入實證共學包</div>`;
-      } else {
-        evEl.innerHTML = cards.map((c, idx) => {
-          const tips = splitAgeTips(c['雙寶分齡微調(姊姊/妹妹)']);
-          return `
-            <div class="ev-card c${idx % 3}">
-              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:7px;">
-                <span class="badge">${esc(c['卡片編號'])} · ${esc(c['主題包分類'])}</span>
-                <span class="badge badge-peach">${esc(c['生活卡關標籤'])}</span>
-              </div>
-              <div style="font-size:14px; font-weight:700; margin-bottom:8px;">${esc(c['一句實證白話'])}</div>
-              <div class="detail-box">
-                <div class="detail-row"><span class="detail-label">現有對應教具</span>${esc(c['現有對應教具'])}</div>
-                <div class="detail-row"><span class="detail-label">無教具居家替代</span>${esc(c['無教具居家替代方案'])}</div>
-                <div class="detail-row"><span class="detail-label">15 分鐘三段腳本</span>${esc(c['15分鐘三段腳本(3+10+2)'])}</div>
-                <div class="age-split-grid">
-                  <div class="age-box older"><div class="age-title">姊姊微調</div><div>${esc(tips.older)}</div></div>
-                  <div class="age-box younger"><div class="age-title">妹妹微調</div><div>${esc(tips.younger)}</div></div>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
+      evEl.innerHTML = !cards.length ? `<div class="empty-note">尚未載入實證共學包</div>` : cards.map((c, i) => {
+        const tips = splitAgeTips(c['雙寶分齡微調(姊姊/妹妹)']);
+        return `<div class="ev-card c${i % 3}">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px;">
+            <span class="badge">${esc(c['卡片編號'])} · ${esc(c['主題包分類'])}</span>
+            <span class="badge badge-peach">${esc(c['生活卡關標籤'])}</span>
+          </div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:8px;">${esc(c['一句實證白話'])}</div>
+          <div class="detail-box">
+            <div class="detail-row"><span class="detail-label">現有對應教具</span>${esc(c['現有對應教具'])}</div>
+            <div class="detail-row"><span class="detail-label">無教具居家替代</span>${esc(c['無教具居家替代方案'])}</div>
+            <div class="detail-row"><span class="detail-label">15 分鐘三段腳本</span>${esc(c['15分鐘三段腳本(3+10+2)'])}</div>
+            <div class="age-split-grid">
+              <div class="age-box older"><div class="age-title">姊姊微調</div><div>${esc(tips.older)}</div></div>
+              <div class="age-box younger"><div class="age-title">妹妹微調</div><div>${esc(tips.younger)}</div></div>
+            </div></div></div>`;
+      }).join('');
     }
 
-    window.togglePlanDone = async function(idx) {
-      const item = appData.fourWeekPlan[idx];
-      if (!item) return;
-      const isDone = (item['完成狀態'] || '').includes('完成') && !(item['完成狀態'] || '').includes('未');
-      const nextStatus = isDone ? '未完成' : '已完成';
-      item['完成狀態'] = nextStatus;
-      saveData();
-      renderPlan();
-      try {
-        const res = await postToGAS({ action: 'updatePlanStatus', title: item['主題標題'], status: nextStatus });
-        showToast(res.offline ? `已在本機標記「${nextStatus}」` : `已同步「${nextStatus}」至試算表`);
-      } catch { showToast('本機已更新，雲端同步稍後再試'); }
+    window.togglePlanDone = async idx => {
+      const item = appData.fourWeekPlan[idx]; if (!item) return;
+      const done = (item['完成狀態'] || '').includes('完成') && !(item['完成狀態'] || '').includes('未');
+      const next = done ? '未完成' : '已完成'; item['完成狀態'] = next; saveData(); renderPlan();
+      try { const res = await postToGAS({ action: 'updatePlanStatus', title: item['主題標題'], status: next }); showToast(res.offline ? `已在本機標記「${next}」` : `已同步「${next}」至試算表`); }
+      catch { showToast('本機已更新，雲端同步稍後再試'); }
     };
 
     function renderLibrary() {
       const q = (document.getElementById('libSearch').value || '').trim().toLowerCase();
-      const chipsEl = document.getElementById('libChips');
-      const listEl = document.getElementById('libList');
-
+      const chipsEl = document.getElementById('libChips'), listEl = document.getElementById('libList');
       if (libSub === 'materials') {
-        const items = appData.materials || [];
-        const brands = ['全部', ...Array.from(new Set(items.map(i => i['品牌']).filter(Boolean))).slice(0, 12)];
+        const items = appData.materials || [], brands = ['全部', ...Array.from(new Set(items.map(i => i['品牌']).filter(Boolean))).slice(0, 12)];
         if (!brands.includes(libChip)) libChip = '全部';
         chipsEl.innerHTML = brands.map(b => `<button class="chip ${b === libChip ? 'active' : ''}" type="button" onclick="selectLibChip('${esc(b)}')">${esc(b)}</button>`).join('');
-
-        const filtered = items.filter(i => {
-          const matchChip = libChip === '全部' || i['品牌'] === libChip;
-          const hay = [i['品牌'], i['教材名稱'], i['類型'], i['主要訓練目標'], i['適用情境與生活卡關'], i['15分鐘延伸應用與跨教具混搭']].join(' ').toLowerCase();
-          return matchChip && (!q || hay.includes(q));
-        });
-
-        if (!filtered.length) { listEl.innerHTML = `<div class="empty-note">找不到符合條件的教具</div>`; return; }
-
-        listEl.innerHTML = filtered.slice(0, 80).map((m, idx) => {
-          const id = `mat-${idx}-${m['教材名稱']}`;
-          const open = expandedIds.has(id);
-          return `
-            <div class="mat-card" onclick="toggleExpand('${esc(id)}')">
-              <div class="item-top">
-                <div>
-                  <span class="badge">${esc(m['品牌'] || '教具')}</span>
-                  <span style="font-size:11px; color:var(--text-muted); margin-left:4px;">${esc(m['類型'])}</span>
-                  <h3 class="item-title" style="margin-top:4px;">${esc(m['教材名稱'])}</h3>
-                </div>
-                <span style="font-size:12px; color:var(--pink-dark); font-weight:700;">${open ? '收合' : '看玩法'}</span>
-              </div>
-              <div class="item-meta">${esc(m['主要訓練目標'])}</div>
-              ${open ? `
-                <div class="detail-box">
-                  <div class="detail-row"><span class="detail-label">分齡重點</span>${esc(m['建議適齡與分齡重點'] || '—')}</div>
-                  <div class="detail-row"><span class="detail-label">適用情境與卡關</span>${esc(m['適用情境與生活卡關'] || '—')}</div>
-                  <div class="detail-row"><span class="detail-label">15 分鐘延伸混搭</span>${esc(m['15分鐘延伸應用與跨教具混搭'] || '—')}</div>
-                </div>
-              ` : ''}
-            </div>
-          `;
+        const filtered = items.filter(i => (libChip === '全部' || i['品牌'] === libChip) && (!q || [i['品牌'], i['教材名稱'], i['類型'], i['主要訓練目標'], i['適用情境與生活卡關'], i['15分鐘延伸應用與跨教具混搭']].join(' ').toLowerCase().includes(q)));
+        listEl.innerHTML = !filtered.length ? `<div class="empty-note">找不到符合條件的教具</div>` : filtered.slice(0, 80).map((m, idx) => {
+          const id = `mat-${idx}-${m['教材名稱']}`, open = expandedIds.has(id);
+          return `<div class="mat-card" onclick="toggleExpand('${esc(id)}')">
+            <div class="item-top"><div><span class="badge">${esc(m['品牌'] || '教具')}</span>
+              <span style="font-size:11px;color:var(--text-muted);margin-left:4px;">${esc(m['類型'])}</span>
+              <h3 class="item-title" style="margin-top:4px;">${esc(m['教材名稱'])}</h3></div>
+              <span style="font-size:12px;color:var(--pink-dark);font-weight:700;">${open ? '收合' : '看玩法'}</span></div>
+            <div class="item-meta">${esc(m['主要訓練目標'])}</div>
+            ${open ? `<div class="detail-box">
+              <div class="detail-row"><span class="detail-label">分齡重點</span>${esc(m['建議適齡與分齡重點'] || '—')}</div>
+              <div class="detail-row"><span class="detail-label">適用情境與卡關</span>${esc(m['適用情境與生活卡關'] || '—')}</div>
+              <div class="detail-row"><span class="detail-label">15 分鐘延伸混搭</span>${esc(m['15分鐘延伸應用與跨教具混搭'] || '—')}</div>
+            </div>` : ''}</div>`;
         }).join('');
       } else {
-        const items = appData.treasures || [];
-        const cats = ['全部', ...Array.from(new Set(items.map(i => i['主題分類']).filter(Boolean)))];
+        const items = appData.treasures || [], cats = ['全部', ...Array.from(new Set(items.map(i => i['主題分類']).filter(Boolean)))];
         if (!cats.includes(libChip)) libChip = '全部';
         chipsEl.innerHTML = cats.map(c => `<button class="chip ${c === libChip ? 'active' : ''}" type="button" onclick="selectLibChip('${esc(c)}')">${esc(c)}</button>`).join('');
-
-        const filtered = items.filter(i => {
-          const matchChip = libChip === '全部' || i['主題分類'] === libChip;
-          const hay = [i['資源名稱'], i['主題分類'], i['說明/提取碼'], i['資料夾實際內容摘要'], i['15分鐘共學延伸與現有教具搭配']].join(' ').toLowerCase();
-          return matchChip && (!q || hay.includes(q));
-        });
-
-        if (!filtered.length) { listEl.innerHTML = `<div class="empty-note">找不到符合條件的大秘寶資源</div>`; return; }
-
-        listEl.innerHTML = filtered.map(t => `
-          <div class="folder-card">
-            <div class="folder-tab">${esc(t['主題分類'] || '大秘寶')}</div>
-            <h3 class="item-title">${esc(t['資源名稱'])}</h3>
-            <div class="item-meta">${esc(t['說明/提取碼'])}</div>
+        const filtered = items.filter(i => (libChip === '全部' || i['主題分類'] === libChip) && (!q || [i['資源名稱'], i['主題分類'], i['說明/提取碼'], i['資料夾實際內容摘要'], i['15分鐘共學延伸與現有教具搭配']].join(' ').toLowerCase().includes(q)));
+        listEl.innerHTML = !filtered.length ? `<div class="empty-note">找不到符合條件的大秘寶資源</div>` : filtered.map(t => `
+          <div class="folder-card"><div class="folder-tab">${esc(t['主題分類'] || '大秘寶')}</div>
+            <h3 class="item-title">${esc(t['資源名稱'])}</h3><div class="item-meta">${esc(t['說明/提取碼'])}</div>
             <div class="detail-box">
               <div class="detail-row"><span class="detail-label">內容摘要</span>${esc(t['資料夾實際內容摘要'] || '—')}</div>
               <div class="detail-row"><span class="detail-label">15 分鐘搭配</span>${esc(t['15分鐘共學延伸與現有教具搭配'] || '—')}</div>
-              <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+              <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
                 ${t['雲端連結'] ? `<a class="btn btn-pink btn-sm" href="${esc(t['雲端連結'])}" target="_blank" rel="noopener" style="text-decoration:none;">開啟雲端</a>` : ''}
                 ${t['說明/提取碼'] ? `<button class="btn btn-soft btn-sm" type="button" onclick="copyText('${esc(t['說明/提取碼'])}')">複製說明/提取碼</button>` : ''}
-              </div>
-            </div>
-          </div>
-        `).join('');
+              </div></div></div>`).join('');
       }
     }
 
@@ -1385,42 +675,31 @@
     function renderLogs() {
       document.getElementById('gasUrlInput').value = cfg.url || '';
       document.getElementById('gasTokenInput').value = cfg.token || 'co-learn-2026';
-      const listEl = document.getElementById('logsList');
       const logs = appData.logs || [];
-      if (!logs.length) {
-        listEl.innerHTML = `<div class="empty-note">目前還沒有日記紀錄，今天陪玩完可以記一筆！</div>`;
-        return;
-      }
-      listEl.innerHTML = logs.map(l => `
-        <div class="diary-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-            <span class="badge">${esc(l['打卡時間'])}</span>
-            <span style="font-size:12px; color:var(--text-muted); font-weight:600;">${esc(l['共學時長'])}</span>
-          </div>
-          <div style="font-size:14px; font-weight:700;">
-            ${esc(l['主題輪替教材'] || '日常主線')}
-            <span style="font-weight:500; font-size:12px; color:var(--pink-dark); margin-left:6px;">${esc(l['ABC進度'])} / ${esc(l['ㄅㄆㄇ進度'])}</span>
-          </div>
-          ${l['共學觀察筆記'] ? `<div class="diary-quote">「${esc(l['共學觀察筆記'])}」</div>` : ''}
-        </div>
-      `).join('');
+      document.getElementById('logsList').innerHTML = !logs.length
+        ? `<div class="empty-note">目前還沒有日記紀錄，今天陪玩完可以記一筆！</div>`
+        : logs.map(l => `<div class="diary-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+              <span class="badge">${esc(l['打卡時間'])}</span>
+              <span style="font-size:12px;color:var(--text-muted);font-weight:600;">${esc(l['共學時長'])}</span>
+            </div>
+            <div style="font-size:14px;font-weight:700;">${esc(l['主題輪替教材'] || '日常主線')}
+              <span style="font-weight:500;font-size:12px;color:var(--pink-dark);margin-left:6px;">${esc(l['ABC進度'])} / ${esc(l['ㄅㄆㄇ進度'])}</span>
+            </div>
+            ${l['共學觀察筆記'] ? `<div class="diary-quote">「${esc(l['共學觀察筆記'])}」</div>` : ''}
+          </div>`).join('');
     }
 
     function renderAll() { renderToday(); renderPlan(); renderLibrary(); renderLogs(); }
 
-    // Timer
     function updateTimerUI() {
-      const m = Math.floor(timerRemainingSec / 60);
-      const s = timerRemainingSec % 60;
+      const m = Math.floor(timerRemainingSec / 60), s = timerRemainingSec % 60;
       document.getElementById('timerClock').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-      const ratio = Math.min(1, Math.max(0, (timerTotalSec - timerRemainingSec) / timerTotalSec));
-      document.getElementById('ringFg').style.strokeDashoffset = (RING_CIRC * ratio).toFixed(2);
-
-      const stageIdx = timerTotalSec === 15 * 60
-        ? ((timerTotalSec - timerRemainingSec) < 180 ? 0 : (timerTotalSec - timerRemainingSec) < 780 ? 1 : 2)
-        : -1;
+      document.getElementById('ringFg').style.strokeDashoffset = (RING_CIRC * Math.min(1, Math.max(0, (timerTotalSec - timerRemainingSec) / timerTotalSec))).toFixed(2);
+      const elapsed = timerTotalSec - timerRemainingSec;
+      const stageIdx = timerTotalSec === 900 ? (elapsed < 180 ? 0 : elapsed < 780 ? 1 : 2) : -1;
       document.querySelectorAll('#stagePills .stage-pill').forEach((el, i) => {
-        el.style.display = timerTotalSec === 15 * 60 ? 'inline-block' : 'none';
+        el.style.display = timerTotalSec === 900 ? 'inline-block' : 'none';
         el.classList.toggle('active', i === stageIdx);
       });
       document.getElementById('timerToggleBtn').textContent = timerRunning ? '暫停' : '開始計時';
@@ -1430,11 +709,11 @@
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         [523.25, 659.25, 783.99].forEach((freq, i) => {
-          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          const osc = ctx.createOscillator(), g = ctx.createGain();
           osc.type = 'sine'; osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.15, ctx.currentTime + i * 0.18);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.18 + 0.5);
-          osc.connect(gain); gain.connect(ctx.destination);
+          g.gain.setValueAtTime(0.15, ctx.currentTime + i * 0.18);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.18 + 0.5);
+          osc.connect(g); g.connect(ctx.destination);
           osc.start(ctx.currentTime + i * 0.18); osc.stop(ctx.currentTime + i * 0.18 + 0.5);
         });
       } catch {}
@@ -1443,26 +722,18 @@
 
     function startTimer() {
       if (timerRemainingSec <= 0) timerRemainingSec = timerTotalSec;
-      timerRunning = true;
-      timerEndAt = Date.now() + timerRemainingSec * 1000;
+      timerRunning = true; timerEndAt = Date.now() + timerRemainingSec * 1000;
       clearInterval(timerTick);
       timerTick = setInterval(() => {
-        const left = Math.max(0, Math.round((timerEndAt - Date.now()) / 1000));
-        timerRemainingSec = left;
+        timerRemainingSec = Math.max(0, Math.round((timerEndAt - Date.now()) / 1000));
         updateTimerUI();
-        if (left <= 0) {
-          clearInterval(timerTick);
-          timerRunning = false;
-          updateTimerUI();
-          playChime();
-          showToast('共學時間到囉！可以收尾記一筆');
-        }
+        if (timerRemainingSec <= 0) { clearInterval(timerTick); timerRunning = false; updateTimerUI(); playChime(); showToast('共學時間到囉！可以收尾記一筆'); }
       }, 300);
       updateTimerUI();
     }
-    function pauseTimer() { timerRunning = false; clearInterval(timerTick); updateTimerUI(); }
+    const pauseTimer = () => { timerRunning = false; clearInterval(timerTick); updateTimerUI(); };
 
-    window.openProgressModal = function() {
+    window.openProgressModal = () => {
       const p = appData.progress || {};
       document.getElementById('editLetter').value = p.currentLetter || 'Aa';
       document.getElementById('editZhuyin').value = p.currentZhuyin || 'ㄅ';
@@ -1470,67 +741,43 @@
       document.getElementById('progressModal').classList.add('open');
     };
 
-    // Listeners
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const view = btn.dataset.view;
-        document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b === btn));
-        document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-${view}`));
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    });
-
-    document.querySelectorAll('#targetPills .pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedTarget = btn.dataset.target;
-        document.querySelectorAll('#targetPills .pill').forEach(b => b.classList.toggle('active', b === btn));
-        renderToday();
-      });
-    });
-
-    document.querySelectorAll('[data-min]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        pauseTimer();
-        const mins = Number(btn.dataset.min);
-        timerTotalSec = mins * 60;
-        timerRemainingSec = timerTotalSec;
-        document.getElementById('logDuration').value = `${mins}分鐘`;
-        document.querySelectorAll('[data-min]').forEach(b => b.classList.toggle('active', b === btn));
-        updateTimerUI();
-      });
-    });
-
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-${btn.dataset.view}`));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }));
+    document.querySelectorAll('#targetPills .pill').forEach(btn => btn.addEventListener('click', () => {
+      selectedTarget = btn.dataset.target;
+      document.querySelectorAll('#targetPills .pill').forEach(b => b.classList.toggle('active', b === btn));
+      renderToday();
+    }));
+    document.querySelectorAll('[data-min]').forEach(btn => btn.addEventListener('click', () => {
+      pauseTimer(); const mins = Number(btn.dataset.min); timerTotalSec = mins * 60; timerRemainingSec = timerTotalSec;
+      document.getElementById('logDuration').value = `${mins}分鐘`;
+      document.querySelectorAll('[data-min]').forEach(b => b.classList.toggle('active', b === btn));
+      updateTimerUI();
+    }));
     document.getElementById('timerToggleBtn').addEventListener('click', () => timerRunning ? pauseTimer() : startTimer());
     document.getElementById('timerResetBtn').addEventListener('click', () => { pauseTimer(); timerRemainingSec = timerTotalSec; updateTimerUI(); });
     document.getElementById('pickNextCardBtn').addEventListener('click', () => { spotlightIdx++; renderToday(); });
-
-    document.querySelectorAll('#view-plan .seg-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        planSub = btn.dataset.sub;
-        document.querySelectorAll('#view-plan .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
-        document.getElementById('sub-fourweek').style.display = planSub === 'fourweek' ? 'block' : 'none';
-        document.getElementById('sub-evidence').style.display = planSub === 'evidence' ? 'block' : 'none';
-      });
-    });
-
-    document.querySelectorAll('#view-library .seg-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        libSub = btn.dataset.lib;
-        libChip = '全部';
-        document.querySelectorAll('#view-library .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
-        renderLibrary();
-      });
-    });
-
+    document.querySelectorAll('#view-plan .seg-btn').forEach(btn => btn.addEventListener('click', () => {
+      planSub = btn.dataset.sub;
+      document.querySelectorAll('#view-plan .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+      document.getElementById('sub-fourweek').style.display = planSub === 'fourweek' ? 'block' : 'none';
+      document.getElementById('sub-evidence').style.display = planSub === 'evidence' ? 'block' : 'none';
+    }));
+    document.querySelectorAll('#view-library .seg-btn').forEach(btn => btn.addEventListener('click', () => {
+      libSub = btn.dataset.lib; libChip = '全部';
+      document.querySelectorAll('#view-library .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderLibrary();
+    }));
     document.getElementById('libSearch').addEventListener('input', renderLibrary);
     document.getElementById('headerSyncBtn').addEventListener('click', () => syncFromGAS(false));
     document.getElementById('saveSyncBtn').addEventListener('click', () => {
       cfg.url = document.getElementById('gasUrlInput').value.trim();
       cfg.token = document.getElementById('gasTokenInput').value.trim();
-      saveCfg();
-      syncFromGAS(false);
+      saveCfg(); syncFromGAS(false);
     });
-
     document.getElementById('editProgressBtn').addEventListener('click', openProgressModal);
     document.getElementById('closeProgressModal').addEventListener('click', () => document.getElementById('progressModal').classList.remove('open'));
     document.getElementById('saveProgressBtn').addEventListener('click', async () => {
@@ -1539,60 +786,34 @@
         currentZhuyin: document.getElementById('editZhuyin').value.trim() || 'ㄅ',
         currentMath: document.getElementById('editMath').value.trim() || 'L1'
       };
-      appData.progress = next;
-      saveData();
-      renderToday();
+      appData.progress = next; saveData(); renderToday();
       document.getElementById('progressModal').classList.remove('open');
-      try {
-        const res = await postToGAS({ action: 'updateProgress', progress: next });
-        showToast(res.offline ? '已更新本機進度' : '主線進度已同步至試算表');
-      } catch { showToast('本機已更新，雲端同步稍後再試'); }
+      try { const res = await postToGAS({ action: 'updateProgress', progress: next }); showToast(res.offline ? '已更新本機進度' : '主線進度已同步至試算表'); }
+      catch { showToast('本機已更新，雲端同步稍後再試'); }
     });
-
     document.getElementById('submitLogBtn').addEventListener('click', async () => {
-      const p = appData.progress || {};
-      const now = new Date();
+      const p = appData.progress || {}, now = new Date();
       const ts = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-      const duration = document.getElementById('logDuration').value;
-      const themeMaterial = document.getElementById('logTheme').value.trim();
-      const notes = document.getElementById('logNotes').value.trim();
-      const newRow = {
-        '打卡時間': ts, '共學時長': duration, 'ABC進度': p.currentLetter || 'Aa',
-        'ㄅㄆㄇ進度': p.currentZhuyin || 'ㄅ', '主題輪替教材': themeMaterial || '日常主線', '共學觀察筆記': notes
-      };
-      appData.logs = [newRow, ...(appData.logs || [])];
-      saveData();
-      renderLogs();
-      document.getElementById('logTheme').value = '';
-      document.getElementById('logNotes').value = '';
+      const duration = document.getElementById('logDuration').value, themeMaterial = document.getElementById('logTheme').value.trim(), notes = document.getElementById('logNotes').value.trim();
+      const newRow = { '打卡時間': ts, '共學時長': duration, 'ABC進度': p.currentLetter || 'Aa', 'ㄅㄆㄇ進度': p.currentZhuyin || 'ㄅ', '主題輪替教材': themeMaterial || '日常主線', '共學觀察筆記': notes };
+      appData.logs = [newRow, ...(appData.logs || [])]; saveData(); renderLogs();
+      document.getElementById('logTheme').value = ''; document.getElementById('logNotes').value = '';
       try {
-        const res = await postToGAS({
-          action: 'addLog', timestamp: ts, duration,
-          abcProgress: newRow['ABC進度'], zhuyinProgress: newRow['ㄅㄆㄇ進度'],
-          themeMaterial: newRow['主題輪替教材'], notes
-        });
-        showToast(res.offline ? '已記在本機（連線 GAS 後將同步）' : '已寫入試算表《共學紀錄》');
+        const res = await postToGAS({ action: 'addLog', timestamp: ts, duration, abcProgress: newRow['ABC進度'], zhuyinProgress: newRow['ㄅㄆㄇ進度'], themeMaterial: newRow['主題輪替教材'], notes });
+        showToast(res.offline ? '已記在本機' : '已寫入試算表《共學紀錄》');
       } catch { showToast('已先保存在本機'); }
     });
-
     document.getElementById('exportMdBtn').addEventListener('click', () => {
-      const logs = appData.logs || [];
-      if (!logs.length) { showToast('目前沒有可匯出的紀錄'); return; }
-      const md = '# 寶貝共學紀錄\n\n' + logs.map(l =>
-        `- **${l['打卡時間']}**（${l['共學時長']}）｜${l['ABC進度']} / ${l['ㄅㄆㄇ進度']}｜${l['主題輪替教材']}${l['共學觀察筆記'] ? `\n  > ${l['共學觀察筆記']}` : ''}`
-      ).join('\n');
+      const logs = appData.logs || []; if (!logs.length) { showToast('目前沒有可匯出的紀錄'); return; }
+      const md = '# 寶貝共學紀錄\n\n' + logs.map(l => `- **${l['打卡時間']}**（${l['共學時長']}）｜${l['ABC進度']} / ${l['ㄅㄆㄇ進度']}｜${l['主題輪替教材']}${l['共學觀察筆記'] ? `\n  > ${l['共學觀察筆記']}` : ''}`).join('\n');
       navigator.clipboard.writeText(md).then(() => showToast('已複製 Markdown 格式'));
     });
 
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
-    }
-
-    setDateHeader();
-    updateTimerUI();
-    renderAll();
-    if (cfg.url) syncFromGAS(true);
-    else updateSyncIndicator('', '示範資料');
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+    const d = new Date();
+    document.getElementById('todayLabel').textContent = `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}（週${['日','一','二','三','四','五','六'][d.getDay()]}）`;
+    updateTimerUI(); renderAll();
+    if (cfg.url) syncFromGAS(true); else updateSyncIndicator('', '示範資料');
   </script>
 </body>
 </html>
