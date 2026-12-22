@@ -1,5 +1,5 @@
-const CACHE_NAME = 'colearn-pwa-v2';
-const ASSETS = ['./', './index.html', './manifest.json', './icon.jpg?v=2'];
+const CACHE_NAME = 'colearn-pwa-v3';
+const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)));
