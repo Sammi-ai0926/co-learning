@@ -7,11 +7,11 @@
   "background_color": "#FFF6F8",
   "theme_color": "#FFF6F8",
   "orientation": "portrait",
-  "icons": [
+ "icons": [
     {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "./icon.jpg?v=2",
+      "sizes": "1024x1024",
+      "type": "image/jpeg",
       "purpose": "any maskable"
     }
   ]
